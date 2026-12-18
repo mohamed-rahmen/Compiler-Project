@@ -42,3 +42,46 @@ and syntax analysis.
 ## Academic Context
 
 Nand2Tetris — The Hebrew University of Jerusalem.
+
+## Build & Run
+
+### Requirements
+
+- Java Development Kit (JDK)
+
+### Compile
+
+```bash
+javac -encoding ISO-8859-1 *.java
+```
+
+### Run
+
+```bash
+java JackCompiler Main.jack
+```
+
+The compiler accepts a Jack source file or a directory
+containing Jack files and generates corresponding .vm files.
+
+## Example
+
+### Input — Main.jack
+
+```java
+class Main {
+    function int add(int a, int b) {
+        return a + b;
+    }
+}
+```
+
+### Output — Main.vm
+
+```
+function Main.add 0
+push argument 0
+push argument 1
+add
+return
+```
